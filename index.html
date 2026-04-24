@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Served by Traefik's errors middleware when the upstream container is
+         502/503/504. No external resources — everything inlined so the page
+         renders instantly and doesn't depend on any third-party CDN. -->
+    <meta name="robots" content="noindex,nofollow" />
+    <title>We'll be right back</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; height: 100%; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #080d1c 0%, #0d1535 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .glow {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+        }
+        .glow::after {
+            content: "";
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,204,204,0.6) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+        .card {
+            position: relative;
+            text-align: center;
+            max-width: 28rem;
+            z-index: 1;
+        }
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00CCCC, #3B82F6);
+            box-shadow: 0 0 48px rgba(0,204,204,0.3), 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .brand {
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin: 0 0 24px;
+            background: linear-gradient(to right, #00CCCC, #60A5FA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin: 0 0 16px;
+            line-height: 1.2;
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 1.75rem; }
+        }
+        .message {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin: 0 0 40px;
+        }
+        .divider {
+            height: 1px;
+            width: 64px;
+            margin: 0 auto 32px;
+            background: linear-gradient(to right, #00CCCC, #3B82F6);
+            border-radius: 9999px;
+        }
+        .footer {
+            color: rgba(255,255,255,0.2);
+            font-size: 0.75rem;
+            margin: 0;
+        }
+        .footer a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            transition: color 0.2s;
+        }
+        .footer a:hover { color: rgba(255,255,255,0.6); }
+    </style>
+</head>
+<body>
+    <div class="glow" aria-hidden="true"></div>
+    <main class="card">
+        <div class="logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+        </div>
+        <p class="brand">Vivid X Visions</p>
+        <h1>We'll be right back.</h1>
+        <p class="message">
+            This site is temporarily offline while we perform maintenance. It won't take long — please check back in a few minutes.
+        </p>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="footer">
+            Questions? Reach us at
+            <a href="mailto:hello@vividxvisions.com">hello@vividxvisions.com</a>
+        </p>
+    </main>
+</body>
+</html>
